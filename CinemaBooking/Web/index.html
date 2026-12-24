@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lumen Cinema - Ticket Booking</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <h1>Lumen Cinema</h1>
+        <p>Choose a movie, pick your seats and book your tickets.</p>
+    </header>
+
+    <main>
+        <!-- Shown when the desktop app is not running -->
+        <p id="offline" role="alert" hidden></p>
+
+        <!-- script.js fills in the movies, prices and seats from the desktop app -->
+        <section>
+            <h2>Now Showing</h2>
+            <div class="movies" id="movie-cards"></div>
+        </section>
+
+        <section>
+            <h2>Ticket Prices</h2>
+            <div class="scroll">
+                <table>
+                    <caption id="price-note"></caption>
+                    <thead>
+                        <tr>
+                            <th>Movie</th>
+                            <th>Adult</th>
+                            <th>Student</th>
+                            <th>Child</th>
+                        </tr>
+                    </thead>
+                    <tbody id="price-rows"></tbody>
+                </table>
+            </div>
+        </section>
+
+        <section>
+            <h2>Book Your Tickets</h2>
+            <form id="booking-form" novalidate>
+                <div class="fields">
+                    <label for="full-name">Full Name:</label>
+                    <input type="text" id="full-name" maxlength="40" placeholder="e.g. Ali Yilmaz" aria-describedby="full-name-error">
+                    <p class="error" id="full-name-error"></p>
+
+                    <label for="movie">Movie:</label>
+                    <select id="movie" aria-describedby="movie-error"></select>
+                    <p class="error" id="movie-error"></p>
+
+                    <label for="showtime">Showtime:</label>
+                    <select id="showtime" aria-describedby="showtime-error"></select>
+                    <p class="error" id="showtime-error"></p>
+
+                    <div id="seat-area" hidden>
+                        <h3>Choose Your Seats</h3>
+                        <div class="scroll">
+                            <div class="hall">
+                                <p class="screen">SCREEN</p>
+                                <div id="seat-map"></div>
+                            </div>
+                        </div>
+                        <p class="legend">
+                            <span><i class="seat standard"></i> Standard</span>
+                            <span><i class="seat vip"></i> VIP</span>
+                            <span><i class="seat accessible"></i> Accessible</span>
+                            <span><i class="seat chosen"></i> Your seat</span>
+                            <span><i class="seat booked"></i> Booked</span>
+                        </p>
+                    </div>
+                    <p class="error" id="seats-error" role="alert"></p>
+                </div>
+
+                <div class="price-box">
+                    <h3>Your Price</h3>
+                    <p id="no-seats">Choose your seats to see the price.</p>
+                    <div id="ticket-list"></div>
+                    <p>Tickets: <span id="subtotal"></span></p>
+                    <p>Discount: <span id="discount"></span></p>
+                    <p class="total">Total: <span id="total"></span></p>
+                    <button type="submit" id="book-button">Book Tickets</button>
+                    <button type="reset">Clear Form</button>
+                </div>
+            </form>
+
+            <div id="confirmation" role="status" hidden>
+                <h3>Booking Confirmed</h3>
+                <p>Booking Code: <span id="booked-code"></span></p>
+                <p>Full Name: <span id="booked-name"></span></p>
+                <p>Movie: <span id="booked-movie"></span></p>
+                <p>Showtime: <span id="booked-show"></span></p>
+                <p>Seats: <span id="booked-seats"></span></p>
+                <p class="total">Final Price: <span id="booked-total"></span></p>
+            </div>
+        </section>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>
