@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cinema Ticket Booking</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <h1>Cinema Ticket Booking</h1>
+        <p>Choose a movie, check the price and book your tickets.</p>
+    </header>
+
+    <main>
+        <section>
+            <h2>Now Showing</h2>
+            <div class="movies">
+                <article>
+                    <img src="images/lost-city.jpg" alt="Ancient stone ruins on a misty mountain">
+                    <h3>The Lost City</h3>
+                    <p>An explorer follows an old map into the misty mountains and finds a city that was never meant to be found.</p>
+                </article>
+                <article>
+                    <img src="images/space-adventure.jpg" alt="An astronaut floating above the Earth">
+                    <h3>Space Adventure</h3>
+                    <p>A young crew sets off for a distant planet, and their first mission does not go to plan.</p>
+                </article>
+                <article>
+                    <img src="images/last-journey.jpg" alt="A lone traveller on a winding road at sunset">
+                    <h3>The Last Journey</h3>
+                    <p>An old traveller takes the long road home, meeting the people they left behind along the way.</p>
+                </article>
+            </div>
+        </section>
+
+        <section>
+            <h2>Ticket Prices</h2>
+            <table>
+                <caption>Students get a 10% discount on every movie.</caption>
+                <thead>
+                    <tr>
+                        <th>Movie</th>
+                        <th>Price per Ticket</th>
+                        <th>Student Price</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>The Lost City</td>
+                        <td>200 TL</td>
+                        <td>180 TL</td>
+                    </tr>
+                    <tr>
+                        <td>Space Adventure</td>
+                        <td>250 TL</td>
+                        <td>225 TL</td>
+                    </tr>
+                    <tr>
+                        <td>The Last Journey</td>
+                        <td>300 TL</td>
+                        <td>270 TL</td>
+                    </tr>
+                </tbody>
+            </table>
+        </section>
+
+        <section>
+            <h2>Book Your Tickets</h2>
+            <form id="booking-form" novalidate>
+                <div class="fields">
+                    <label for="full-name">Full Name:</label>
+                    <input type="text" id="full-name" placeholder="e.g. Ali Yilmaz" aria-describedby="full-name-error">
+                    <p class="error" id="full-name-error"></p>
+
+                    <label for="movie">Movie:</label>
+                    <select id="movie" aria-describedby="movie-error">
+                        <option value="">Choose a movie</option>
+                        <option value="The Lost City">The Lost City</option>
+                        <option value="Space Adventure">Space Adventure</option>
+                        <option value="The Last Journey">The Last Journey</option>
+                    </select>
+                    <p class="error" id="movie-error"></p>
+
+                    <label for="tickets">Number of Tickets:</label>
+                    <input type="number" id="tickets" min="1" max="10" value="1" aria-describedby="tickets-error">
+                    <p class="error" id="tickets-error"></p>
+
+                    <input type="checkbox" id="student">
+                    <label for="student">I am a student (10% discount)</label>
+                </div>
+
+                <div class="price-box">
+                    <h3>Your Price</h3>
+                    <p>Tickets: <span id="subtotal"></span></p>
+                    <p>Discount: <span id="discount"></span></p>
+                    <p class="total">Total: <span id="total"></span></p>
+                    <button type="submit">Book Tickets</button>
+                    <button type="reset">Clear Form</button>
+                </div>
+            </form>
+
+            <div id="confirmation" role="status" hidden>
+                <h3>Booking Confirmed</h3>
+                <p>Full Name: <span id="booked-name"></span></p>
+                <p>Movie: <span id="booked-movie"></span></p>
+                <p>Number of Tickets: <span id="booked-tickets"></span></p>
+                <p>Student Discount: <span id="booked-discount"></span></p>
+                <p class="total">Final Price: <span id="booked-total"></span></p>
+            </div>
+        </section>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>

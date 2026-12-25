@@ -2,6 +2,8 @@
 
 **Internet Programming Final Exam** – Baker Marshoud
 
+**Open the website:** https://bekirbm.github.io/cinema-ticket-booking/
+
 ## Question 1
 
 ### a.
@@ -72,7 +74,7 @@ Second we provide a variable called
 discount = subtotal * 10 / 100;
 ```
 
-which is equals to total price of prices and tickets and divide it by 10%.
+which is equals to total price of prices and tickets and we take 10% of it.
 
 Third we minus the subtotal with the discount so we make it
 
@@ -82,6 +84,6 @@ total = subtotal - discount;
 
 ---
 
-The exam answers and pictures above are about the first version of the website. In this repository the website is joined with a C# desktop app, which gives it the movies, prices and seats.
+The exam answers, the pictures and the link above are about the first version of the website, which works on its own (it is in `docs`). In `CinemaBooking` the website is joined with a C# desktop app, which gives it the movies, prices and seats, so that version only works while the app is running.
 
-To run it on Windows with the .NET 8 SDK or newer: `dotnet run --project CinemaBooking`, choose **Yes** for the demo data, then open http://localhost:5080.
+To run the joined version on Windows with the .NET 8 SDK or newer: `dotnet run --project CinemaBooking`, choose **Yes** for the demo data, then open http://localhost:5080.
