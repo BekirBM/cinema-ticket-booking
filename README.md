@@ -10,7 +10,7 @@ HTML is the content of the page, like text, images, and buttons.
 
 CSS makes the page look good with colors, fonts, and layout.
 
-JavaScript is the backend, like react when you click the button.
+JavaScript makes the page interactive, like react when you click the button.
 
 ### b.
 
@@ -37,7 +37,7 @@ JavaScript is the backend, like react when you click the button.
 The DOM is the browser's map of everything on the page, and JavaScript uses it to find things and change them, for example:
 
 ```js
-document.getElemntById("text").innerHTML = "bye";
+document.getElementById("text").innerHTML = "bye";
 ```
 
 finds the element named "text" and changes its content from "Hello" to "Bye".
